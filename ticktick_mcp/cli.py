@@ -47,30 +47,11 @@ def main():
     if not args.command:
         args.command = "run"
     
-    # For the run command, check if auth is set up
+    # For the run command, check if auth is set up (but don't block server startup)
     if args.command == "run" and not check_auth_setup():
-        print("""
-╔════════════════════════════════════════════════╗
-║      TickTick MCP Server - Authentication      ║
-╚════════════════════════════════════════════════╝
-
-Authentication setup required!
-You need to set up TickTick authentication before running the server.
-
-Would you like to set up authentication now? (y/n): """, end="")
-        choice = input().lower().strip()
-        if choice == 'y':
-            # Run the auth flow
-            auth_result = auth_main()
-            if auth_result != 0:
-                # Auth failed, exit
-                sys.exit(auth_result)
-        else:
-            print("""
-Authentication is required to use the TickTick MCP server.
-Run 'uv run -m ticktick_mcp.cli auth' to set up authentication later.
-            """)
-            sys.exit(1)
+        # Just log a warning, don't block server startup
+        logging.warning("No authentication configured. Server will start but API calls will fail.")
+        logging.warning("Run 'uv run -m ticktick_mcp.cli auth' to set up authentication.")
     
     # Run the appropriate command
     if args.command == "auth":

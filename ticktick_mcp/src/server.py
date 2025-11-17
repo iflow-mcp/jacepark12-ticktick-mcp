@@ -985,8 +985,7 @@ def main():
     """Main entry point for the MCP server."""
     # Initialize the TickTick client
     if not initialize_client():
-        logger.error("Failed to initialize TickTick client. Please check your API credentials.")
-        return
+        logger.warning("Failed to initialize TickTick client. Server will start but API calls will fail.")
     
     # Run the server
     mcp.run(transport='stdio')
