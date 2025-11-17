@@ -1,12 +1,12 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="ticktick-mcp",
+    name="iflow-ticktick-mcp",
     version="0.1.0",
     description="Model Context Protocol (MCP) server for TickTick task management",
     author="Jaesung Park",
     author_email="parkjs814@gmail.com",
-    url="https://github.com/parkjs814/ticktick-mcp",
+    url="https://github.com/iflow-mcp/jacepark12-ticktick-mcp",
     packages=find_packages(),
     install_requires=[
         "mcp[cli]>=1.2.0,<2.0.0",
